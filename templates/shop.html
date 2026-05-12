@@ -52,18 +52,19 @@
 
     <main class="product-list-section">
         <h1>商品清單</h1>
-        <div class="product-container">
-    {% for item in products %}
+       <div class="product-container">
+    {% for product in products %}
     <div class="product-card">
-        <a href="/product/{{ item.id }}" class="product-link">
+        <a href="/product/{{ product.id }}" class="product-link">
             <div class="img-wrapper">
-                <img src="{{ url_for('static', filename='images/' + item.img) }}" alt="{{ item.name }}">
+                <img src="{{ url_for('static', filename='images/' + product.img) }}" alt="{{ product.name }}">
             </div>
-            <h4>{{ item.name }}</h4>
+            <h4>{{ product.name }}</h4>
         </a>
-
-        <p class="price">${{ item.price }}</p>
-        <a href="/add_to_cart/{{ item.id }}" class="add-btn">🛒 加入購物車</a>
+        
+        <p class="price">價格：${{ product.price }}</p>
+        
+        <a href="/add_to_cart/{{ product.id }}" class="add-to-cart-link">🛒 加入購物車</a>
     </div>
     {% endfor %}
 </div>

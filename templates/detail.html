@@ -42,17 +42,28 @@
             <li><a href="#">其他</a></li>
         </ul>
     </aside>
-    <div class="container">
-        <h1>{{ product.name }}</h1>
-        <div class="product-detail">
-            <img src="{{ url_for('static', filename='images/' + product.img) }}" alt="{{ product.name }}" class="detail-img">
-            <div class="detail-info">
-                <p><strong>價格：</strong> ${{ product.price }}</p>
-                <p><strong>分類：</strong> {{ product.category }}</p>
-                <a href="/add_to_cart/{{ product.id }}" class="add-btn">🛒 加入購物車</a>
+<div class="container">
+        <div class="detail-box">
+            <div class="detail-content">
+                <div class="detail-image">
+                    <img src="{{ url_for('static', filename='images/' + product.img) }}" alt="{{ product.name }}">
+                </div>
+
+                <div class="detail-info">
+                    <h1>{{ product.name }}</h1>
+                    <p class="price">價格：<span>${{ product.price }}</span></p>
+                    
+                    <div class="description-box">
+                        <h3>產品描述</h3>
+                        <p class="description">{{ product.desc }}</p>
+                    </div>
+                    
+                    <a href="/add_to_cart/{{ product.id }}" class="add-cart-btn">🛒 加入購物車</a>
+                    <br>
+                    <a href="/shop" class="back-link">← 返回商店首頁</a>
+                </div>
             </div>
         </div>
-
-        <a href="/shop?username={{ user_name }}" class="back-link">⬅️ 返回商店首頁</a>
+    </div>
 </body>
 </html>
