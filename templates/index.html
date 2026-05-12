@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>美金店</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美伊娜多美金店購物網站</title>
+</head>
+<body>
+<div style="text-align: center; margin-top: 50px;">
+    <h1>歡迎來到美金店購物系統</h1>
+    <form action="/shop" method="POST">
+        <input type="text" name="username" placeholder="請輸入您的名字" required>
+        <button type="submit">進入系統</button>
+    </form>
+</div>
+</body>
+</html>

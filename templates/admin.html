@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>美金店 - 訂單管理後台</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background-color: #f4f4f4; }
+        .container { max-width: 1000px; margin: 30px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-left: 5px solid #ff00cc; padding-left: 15px; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #ff00cc; color: white; }
+        tr:hover { background-color: #f9f9f9; }
+
+        /* 狀態標籤樣式 */
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.9em; font-weight: bold; }
+        .status-pending { background-color: #ffe5e5; color: #ff0000; } /* 待處理 */
+        .status-ordered { background-color: #e5f0ff; color: #0066ff; } /* 已訂購 */
+
+        /* 按鈕樣式 */
+        .btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 0.9em; display: inline-block; transition: 0.3s; }
+        .btn-order { background-color: #ff9800; color: white; } /* 橘色：向總公司訂貨 */
+        .btn-order:hover { background-color: #e68a00; }
+        .btn-complete { background-color: #4CAF50; color: white; } /* 綠色：完成訂單 */
+        .btn-complete:hover { background-color: #45a049; }
+        
+        .back-link { display: inline-block; margin-top: 20px; color: #666; text-decoration: none; }
+        .back-link:hover { color: #ff00cc; }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>美金店</title>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 所有客戶訂單管理</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>訂購人</th>
+                    <th>商品內容</th>
+                    <th>總金額</th>
+                    <th>訂購時間</th>
+                    <th>目前狀態</th>
+                    <th>操作動作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td><strong>{{ order.user }}</strong></td>
+                    <td>
+                        {# 確保 items_list 是可迭代的再顯示 #}
+                        {% if order.items_list is iterable and order.items_list is not string %}
+                            {{ order.items_list | join(', ') }}
+                        {% else %}
+                            {{ order.items_list }}
+                        {% endif %}
+                    </td>
+                    <td><span style="color: #d32f2f; font-weight: bold;">${{ order.total_price }}</span></td>
+                    <td>{{ order.time.strftime('%m-%d %H:%M') if order.time else '無紀錄' }}</td>
+                    <td>
+                        {% if order.status == "待處理" %}
+                            <span class="status-badge status-pending">🔴 待處理</span>
+                        {% elif order.status == "已訂購" %}
+                            <span class="status-badge status-ordered">🔵 已向總公司訂貨</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if order.status == "待處理" %}
+                            <a href="/order_placed/{{ order._id }}" class="btn btn-order">📦 向總公司訂貨</a>
+                        {% elif order.status == "已訂購" %}
+                            <a href="/complete_order/{{ order._id }}" class="btn btn-complete" 
+                               onclick="return confirm('確定商品已送達並完成此筆訂單嗎？（此動作會刪除紀錄）')">✅ 完成訂單</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; color: #999; padding: 40px;">目前沒有任何訂單</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/shop" class="back-link">⬅️ 返回商店首頁</a>
+    </div>
+</body>
+</html>

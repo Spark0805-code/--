@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>我的購物車</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>美金店</title>
+</head>
+<body>
+    <body>
+    <div class="navbar">
+     <div class="user-info">
+    👤 使用者：{{ session.get('username', '請登入') }}
+</div>
+    <form action="/shop" method="GET" class="search-form">
+        <input type="hidden" name="username" value="{{ user_name }}">
+        <input type="text" name="search" placeholder="搜尋商品...">
+        <button type="submit">🔍</button>
+    </form>
+    <div class="nav-right">
+        <a href="/shop">繼續購物</a>
+    </div>
+</div>
+
+<div class="main-layout">
+    <aside class="sidebar">
+        <h3>商品分類</h3>
+        <ul>
+            <li><a href="/shop?username={{ user_name }}">全部商品</a></li>
+            <li><a href="/shop?username={{ user_name }}&category=us">AUTHENT</a></li>
+            <li><a href="#">EMBELLIR</a></li>
+            <li><a href="#">ILLUNEIGE</a></li>
+            <li><a href="#">LISCIARE</a></li>
+            <li><a href="#">FAIRLUCENT</a></li>
+            <li><a href="#">TK</a></li>
+            <li><a href="#">COLAX</a></li>
+            <li><a href="#">BEAUNESS</a></li>
+            <li><a href="#">JUPIER</a></li>
+            <li><a href="#">crowa</a></li>
+            <li><a href="#">養髮SV系列</a></li>
+        </ul>
+    </aside>
+   <div class="container">
+    <h1>🛒 我的購物車內容</h1>
+    
+    <div class="cart-layout">
+        <div class="cart-items">
+            {% for item in cart_items %}
+            <div class="cart-item-card">
+                <div class="item-info">
+                    <span class="item-name">{{ item.name }}</span>
+                    <span class="item-price">${{ item.price }}</span>
+                </div>
+                <a href="/remove_from_cart/{{ loop.index0 }}" class="remove-btn">
+                    <i class="fas fa-trash"></i> 移除
+                </a>
+            </div>
+            {% endfor %}
+            
+            {% if not cart_items %}
+            <p class="empty-msg">購物車目前是空的喔！</p>
+            {% endif %}
+        </div>
+
+        <div class="cart-summary-card">
+            <h3>訂單摘要</h3>
+            <div class="summary-line">
+                <span>總計金額</span>
+                <span class="total-amount">${{ cart_items|sum(attribute='price') }}</span>
+            </div>
+            <a href="/checkout" class="checkout-btn">前往結帳</a>
+            <a href="/shop" class="continue-btn">繼續購物</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

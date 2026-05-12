@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>美金店購物系統</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>美金店</title>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="user-info">
+    👤 使用者：{{ session.get('username', '請登入') }}
+</div>
+<div class="nav-right">
+        {% if session.get('username') == "美金" %}
+            <a href="/admin" class="admin-btn">📊 查看所有訂單</a>
+        {% endif %}
+    </div>
+    <form action="/shop" method="GET" class="search-form">
+        <input type="hidden" name="username" value="{{ user_name }}">
+        <input type="text" name="search" placeholder="搜尋商品...">
+        <button type="submit">🔍</button>
+    </form>
+    <div class="nav-right">
+        <a href="/cart" class="cart-btn">🛒 購物車 ({{ session.get('cart', [])|length }})</a>
+    </div>
+</div>
+
+<div class="main-layout">
+    <aside class="sidebar">
+        <h3>商品分類</h3>
+        <ul>
+        <li><a href="/shop?username={{ user_name }}&cat=全部商品">全部商品</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=AUTHENT">AUTHENT</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=EMBELLIR">EMBELLIR</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=ILLUNEIGE">ILLUNEIGE</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=LISCIARE">LISCIARE</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=FAIRLUCENT">FAIRLUCENT</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=TK">TK</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=COLAX">COLAX</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=BEAUNESS">BEAUNESS</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=JUPIER">JUPIER</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=crowa">crowa</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=養髮SV系列">養髮SV系列</a></li>
+            <li><a href="/shop?username={{ user_name }}&cat=其他">其他</a></li>
+        </ul>
+    </aside>
+
+    <main class="product-list-section">
+        <h1>商品清單</h1>
+        <div class="product-container">
+    {% for item in products %}
+    <div class="product-card">
+        <a href="/product/{{ item.id }}" class="product-link">
+            <div class="img-wrapper">
+                <img src="{{ url_for('static', filename='images/' + item.img) }}" alt="{{ item.name }}">
+            </div>
+            <h4>{{ item.name }}</h4>
+        </a>
+
+        <p class="price">${{ item.price }}</p>
+        <a href="/add_to_cart/{{ item.id }}" class="add-btn">🛒 加入購物車</a>
+    </div>
+    {% endfor %}
+</div>
+    </main>
+</div>
+    <!-- <div class="product-container">
+        {% for item in products %}
+        <div class="product-card">
+            <h3>{{ item.name }}</h3>
+            <p>價格：${{ item.price }}</p>
+            <button>加入購物車</button>
+        </div>
+        {% endfor %}
+    </div> -->
+
+</body>
+</html>
