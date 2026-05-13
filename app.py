@@ -85,7 +85,7 @@ products = [
     {"id": 61, "name": "MENARD溫感面膜", "price": 700, "img": "us_bj.jpg", "category": "其他", "desc": "搭配MENARD美容法使用,為居家保養做沙龍級升級"},
     {"id": 62, "name": "手部精華乳", "price": 800, "img": "us_bk.jpg", "category": "其他", "desc": "與日本名門名古屋大學合作，獨家研發「防護屏障米萃精華"},
     {"id": 63, "name": "靈芝烏龍茶", "price": 1200, "img": "us_bl.jpg", "category": "其他", "desc": "雙靈芝精華搭配頂級烏龍茶，有益身體健康的美味茶品"},
-    {"id": 64, "name": "膠原蛋白飲品", "price": 1800, "img": "us_bm.jpg", "category": "其他", "desc": "含優質小分子膠原蛋白、大本山葡萄精華、歐洲李精華等多重有效成分"},
+    {"id": 64, "name": "膠原蛋白飲品", "price": 1700, "img": "us_bm.jpg", "category": "其他", "desc": "含優質小分子膠原蛋白、大本山葡萄精華、歐洲李精華等多重有效成分"},
     {"id": 65, "name": "整肌化粧水", "price": 1000, "img": "us_bn.jpg", "category": "其他", "desc": "清涼質地帶給肌膚涼爽使用感，保持肌膚清爽水潤的化粧水"},
     {"id": 66, "name": "靈芝膠囊食品", "price": 4000, "img": "us_bo.jpg", "category": "其他", "desc": "調整身體正常機能，更是預防文明病的營養輔助食品"},
     {"id": 67, "name": "紫色野菜汁", "price": 2500, "img": "us_bp.jpg", "category": "其他", "desc": "輕鬆攝取多酚及膳食纖維，味道濃醇的保健飲品(每罐含膳食纖維7.7g）"},
